@@ -11,6 +11,10 @@ A Samsung Galaxy Watch-inspired live street-map navigation UI for **CMF Watch 3 
 - Bottom ETA pill and `n1H` / `n1W` Home and Work shortcuts
 - Stack-safe embedded design: `MODEL` and `BUF` allocated in `static mut` to stay off the 8 KiB watch stack
 
+## Download
+- **Latest build (crash fix `8cec79f`):** [Store workflow run #651](https://github.com/fmctools/apps/actions/runs/52166679243) *(awaiting maintainer approval — once green, download `store-apps.zip`, unzip, and extract `pulsemap.wp2app`)*
+- **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
+
 ## Store Submission & Source
 - **Pull Request:** [fmctools/apps#242](https://github.com/fmctools/apps/pull/242)
 - **Fork:** [sahiil95/apps](https://github.com/sahiil95/apps) (`feat/pulsemap` branch, under `apps/pulsemap/`)
