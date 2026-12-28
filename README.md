@@ -10,11 +10,11 @@ A Samsung Galaxy Watch-inspired, anti-aliased live street-map navigation app for
 - True **Heading-Up (`H`) / North-Up (`N`)** rotation with orbiting north marker and 3D two-tone directional chevron puck
 - Color-coded floating **next-turn pill** (emerald / amber / red off-route / blue arrived), **speed limit badge**, auto-sized **scale bar**, and centered **ETA pill**
 - Rotating **crown zoom** (6 scales: 1–12 m/px) and **`n1H` / `n1W` Home & Work shortcuts**
-- Stack-safe embedded design: `MODEL` and `BUF` live in `static mut` to stay off the 8 KiB watch stack (`105,524 B` total image, ~25.5 KiB below the 128 KiB limit)
+- Stack-safe embedded design: `MODEL`, `BUF`, and 12-row `STRIP` live in `static mut` off the 8 KiB watch stack (`122,540 B` image, ~8.5 KiB below the 128 KiB limit) with flicker-free single-write `Api::pixels` compositing and crown coalescing
 
 ## Download
-- **Direct test build (`4df2516`, standalone):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (106,512 B) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
-- **Upstream PR build (`4df2516`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
+- **Direct test build (`0caee6a`, zoom flicker fix):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (123,628 B) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`0caee6a`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
