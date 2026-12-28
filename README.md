@@ -1,18 +1,20 @@
 # PulseMap
 
-A Samsung Galaxy Watch-inspired live street-map navigation UI for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
+A Samsung Galaxy Watch-inspired, anti-aliased live street-map navigation app for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
 
 ## Features
-- Dark AMOLED street map using Vela Android / `v-maps` `N`/`G`/`O` nearby street geometry
-- **512-point** active route polyline (`B`/`R`/`E`) with received-point bitmask validation
-- True **Heading-Up (`H`) / North-Up (`N`)** rotation with rotating directional puck tip
-- Rotating crown zoom control across multiple metre-per-pixel scales
-- Top floating next-turn banner with distance countdown, UTF-8 safe road name, and arrival/warning colors
-- Bottom ETA pill and `n1H` / `n1W` Home and Work shortcuts
-- Stack-safe embedded design: `MODEL` and `BUF` allocated in `static mut` to stay off the 8 KiB watch stack
+- **Anti-aliased Samsung Galaxy Watch UI** built on `cmf-wp2-ui` (no chunky pixel-grid edges)
+- **Baked Liberation Sans typography** (4-bit antialiased `L`, `MB`, `M`, `S` fonts) + **single-pass SDF vector maneuver signs**
+- **Seamless curved roads & glowing dual-layer route** using Vela Android / `v-maps` `N`/`G`/`O` nearby street geometry and **512-point** `B`/`R`/`E` route validation with destination pin
+- **Outer route-progress arc** wrapping the circular AMOLED bezel rim
+- True **Heading-Up (`H`) / North-Up (`N`)** rotation with orbiting north marker and 3D two-tone directional chevron puck
+- Color-coded floating **next-turn pill** (emerald / amber / red off-route / blue arrived), **speed limit badge**, auto-sized **scale bar**, and centered **ETA pill**
+- Rotating **crown zoom** (6 scales: 1–12 m/px) and **`n1H` / `n1W` Home & Work shortcuts**
+- Stack-safe embedded design: `MODEL` and `BUF` live in `static mut` to stay off the 8 KiB watch stack (`105,524 B` total image, ~25.5 KiB below the 128 KiB limit)
 
 ## Download
-- **Latest build (crash fix `8cec79f`):** [Store workflow run #651](https://github.com/fmctools/apps/actions/runs/52166679243) *(awaiting maintainer approval — once green, download `store-apps.zip`, unzip, and extract `pulsemap.wp2app`)*
+- **Latest PR commit (`4df2516`):** Check [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) once the maintainer approves the workflow run (download `store-apps.zip`, unzip, and extract `pulsemap.wp2app`).
+- **Previous green CI build (`8cec79f`, pre-redesign crash fix):** [Store workflow run #651](https://github.com/fmctools/apps/actions/runs/52166679243)
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
