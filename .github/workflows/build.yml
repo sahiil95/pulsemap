@@ -1,0 +1,85 @@
+name: Build PulseMap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or commit of sahiil95/apps to build"
+        required: false
+        default: "feat/pulsemap"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout sahiil95/apps
+        uses: actions/checkout@v4
+        with:
+          repository: sahiil95/apps
+          ref: ${{ inputs.ref || 'feat/pulsemap' }}
+          path: apps-repo
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv7em-none-eabi
+          components: llvm-tools
+
+      - name: Install resvg v0.49.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/resvg.tar.gz" \
+            https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz
+          echo "216637e75e909e53e3098b0875cd5f7da2fdc8b4359771b4a29b539afff9d3f5  $RUNNER_TEMP/resvg.tar.gz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/resvg.tar.gz" -C "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+
+      - name: Build and test PulseMap
+        run: |
+          make -C apps-repo build APP=pulsemap
+          make -C apps-repo test APP=pulsemap
+          echo "APP_SHA=$(git -C apps-repo rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "WP2_SHA256=$(sha256sum apps-repo/target/pulsemap.wp2app | awk '{print $1}')" >> "$GITHUB_ENV"
+          echo "WP2_BYTES=$(stat -c%s apps-repo/target/pulsemap.wp2app)" >> "$GITHUB_ENV"
+
+      - name: Upload pulsemap.wp2app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulsemap-wp2app
+          path: |
+            apps-repo/target/pulsemap.wp2app
+            apps-repo/target/pulsemap-icon.png
+          if-no-files-found: error
+
+      - name: Publish latest-test prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest-test"
+          NOTES="Automated test build of **PulseMap** from \`sahiil95/apps\` commit \`${APP_SHA}\` ([fmctools/apps#242](https://github.com/fmctools/apps/pull/242)).
+
+          - File: \`pulsemap.wp2app\` (${WP2_BYTES} bytes)
+          - SHA-256: \`${WP2_SHA256}\`
+          - Models: CMF Watch Pro 2 & Watch 3 Pro (ABI 1.3)"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" apps-repo/target/pulsemap.wp2app apps-repo/target/pulsemap-icon.png --clobber
+            gh release edit "$TAG" --title "PulseMap Latest Test Build (${APP_SHA})" --notes "$NOTES" --prerelease
+          else
+            gh release create "$TAG" apps-repo/target/pulsemap.wp2app apps-repo/target/pulsemap-icon.png \
+              --title "PulseMap Latest Test Build (${APP_SHA})" \
+              --notes "$NOTES" \
+              --prerelease
+          fi
