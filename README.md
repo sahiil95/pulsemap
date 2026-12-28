@@ -1,20 +1,20 @@
 # PulseMap
 
-A Samsung Galaxy Watch-inspired, anti-aliased live street-map navigation app for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
+A Samsung Galaxy Watch (Wear OS Google Maps)–inspired live street-map navigation app for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
 
 ## Features
-- **Anti-aliased Samsung Galaxy Watch UI** built on `cmf-wp2-ui` (no chunky pixel-grid edges)
-- **Baked Liberation Sans typography** (4-bit antialiased `L`, `MB`, `M`, `S` fonts) + **single-pass SDF vector maneuver signs**
-- **Seamless curved roads & glowing dual-layer route** using Vela Android / `v-maps` `N`/`G`/`O` nearby street geometry and **512-point** `B`/`R`/`E` route validation with destination pin
-- **Outer route-progress arc** wrapping the circular AMOLED bezel rim
-- True **Heading-Up (`H`) / North-Up (`N`)** rotation with orbiting north marker and 3D two-tone directional chevron puck
-- Color-coded floating **next-turn pill** (emerald / amber / red off-route / blue arrived), **speed limit badge**, auto-sized **scale bar**, and centered **ETA pill**
-- Rotating **crown zoom** (6 scales: 1–12 m/px) and **`n1H` / `n1W` Home & Work shortcuts**
-- Stack-safe embedded design: `MODEL`, `BUF`, and 12-row `STRIP` live in `static mut` off the 8 KiB watch stack (`122,540 B` image, ~8.5 KiB below the 128 KiB limit) with flicker-free single-write `Api::pixels` compositing and crown coalescing
+- **Circular Wear OS–style app icon** with dark-mode streets, park/water blocks, blue route ribbon, red teardrop pin, and white/blue puck
+- **Full-bleed curved top maneuver header** (green, amber `< 100 m`, red off-route) with crisp SDF vector turn icons, baked Liberation Sans fonts, road name, and attached **Then** follow-up turn badge (when Vela sends `after`/`after_m`)
+- **Matte dark-mode streets & glowing blue 512-point route** (`N`/`G`/`O` nearby streets + `B`/`R`/`E` validation) with seamless sealed Bézier bends and red teardrop destination pin
+- **Signature white circular navigation puck** with solid blue arrow and soft curved forward heading beam
+- **Floating Material dark controls**: rotating red/white compass FAB (`H` / `N`), speed limit sign, and compact scale bracket
+- **Curved dark bottom ETA sheet** with mint-green route-progress bar, grab handle, ETA · remaining distance, and live orientation label
+- **Flicker-free zoom**: 8-row SRAM `STRIP` compositing via `Api::pixels`, crown coalescing, and `50 ms` frame pacing (`121,316 B` image, ~9.5 KiB below the 128 KiB limit)
+- **`n1H` / `n1W` Home & Work shortcuts** on the dark launcher screen
 
 ## Download
-- **Direct test build (`0caee6a`, zoom flicker fix):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (123,628 B) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
-- **Upstream PR build (`0caee6a`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
+- **Direct test build (`2043746`, circular icon + Galaxy Watch Maps UI):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (122,404 B) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`2043746`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
