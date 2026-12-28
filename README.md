@@ -13,8 +13,8 @@ A Samsung Galaxy Watch-inspired, anti-aliased live street-map navigation app for
 - Stack-safe embedded design: `MODEL` and `BUF` live in `static mut` to stay off the 8 KiB watch stack (`105,524 B` total image, ~25.5 KiB below the 128 KiB limit)
 
 ## Download
-- **Latest PR commit (`4df2516`):** Check [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) once the maintainer approves the workflow run (download `store-apps.zip`, unzip, and extract `pulsemap.wp2app`).
-- **Previous green CI build (`8cec79f`, pre-redesign crash fix):** [Store workflow run #651](https://github.com/fmctools/apps/actions/runs/52166679243)
+- **Direct test build (`4df2516`, standalone):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (106,512 B) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`4df2516`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
