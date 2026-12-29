@@ -4,17 +4,17 @@ A Google Maps Night Mode–inspired live street-map navigation app for **CMF Wat
 
 ## Features
 - **Circular 4-color Google Maps–style pin icon**: white circular badge with faint pastel streets, ground shadow, diagonal red/amber/green/blue teardrop pin, and white inner aperture with blue navigation arrow
-- **Google Maps Night Mode map & route**: slate-blue night canvas (`#212B38`), dark streets (`#141B24` / `#3C4A5D`), 512-point route (`N`/`G`/`O` nearby streets + `B`/`R`/`E` validation) in deep/bright blue (`#153E7E` / `#4C9AFF`) with stamped forward white chevrons ahead of the puck, and seamless red teardrop destination pin
-- **True alpha-blended heading beam & drop shadows**: read-modify-write `AlphaSurface` blending on both the SRAM strip compositor and full-frame test renderer for the translucent blue heading beam, curved header/sheet shadows, and floating controls
-- **Full-bleed curved top maneuver header** (emerald `#0E8149`, amber `#C26401` `< 100 m`, red `#D93025` off-route) with bolder stroke-6 SDF vector turn icons kept clear of the top 30 px status bar, baked Liberation Sans fonts, road name, and attached **Then** follow-up turn pill (when Vela sends `after`/`after_m`)
-- **Floating controls & zoom indicator**: rotating red/white compass FAB (`H` / `N`), speed limit sign, compact scale bracket, and 6 zoom pips (`0..=5`, active `#4C9AFF`)
-- **Curved dark bottom ETA sheet** (`#1E2329`) with mint-green route-progress bar, grab handle, hero 34 px mint-green ETA (`#6DD58C`) · remaining distance, and live orientation caption
-- **Flicker-free zoom**: 8-row SRAM `STRIP` compositing via `Api::pixels`, crown coalescing, and `50 ms` frame pacing (`123,804 B` image, ~7.1 KiB below the 128 KiB limit)
-- **Clean dark launcher & arrived state**: 4-color circular pin emblem with **`n1H` / `n1W` Home & Work shortcuts**, and haloed arrived destination pin with **Done** pill
+- **Google Maps Night Mode map & route**: slate-blue night canvas (`#212B38`), dark streets (`#141B24` / `#3C4A5D`), bold 512-point route (`N`/`G`/`O` nearby streets + `B`/`R`/`E` validation) in deep/bright blue (`#153E7E` / `#4C9AFF`) with larger white forward chevrons ahead of the puck, and seamless red teardrop destination pin
+- **True alpha-blended heading beam & drop shadows**: read-modify-write `AlphaSurface` blending on both the SRAM strip compositor and full-frame test renderer for the larger translucent blue heading beam (`r=62`), curved header/sheet shadows, enlarged puck (`r=23`), and floating controls
+- **Larger full-bleed curved top maneuver header** (`136 px` tall; emerald `#0E8149`, amber `#C26401` `< 100 m`, red `#D93025` off-route) with large stroke-9 SDF vector turn arrows clear of the top 30 px status bar, `46 px` Bold distance / `28 px` unit, `24 px` road name, and bold attached **Then** follow-up turn pill
+- **Larger floating controls & zoom indicator**: rotating red/white compass FAB (`r=30`), speed limit sign (`r=26`, `21 px` Bold), larger scale bracket (`h=40`), and 6 clear zoom pips (`0..=5`, active `#4C9AFF`)
+- **Larger curved dark bottom ETA sheet** (`#1E2329`, `y=330`) with `4 px` mint-green route-progress bar, grab handle, hero `46 px` mint-green ETA (`#6DD58C`) · `28 px` remaining distance, and `24 px` orientation caption
+- **Flicker-free zoom**: 8-row SRAM `STRIP` compositing via `Api::pixels`, crown coalescing, and `50 ms` frame pacing (`130,052 B` image, `1,020 B` below the 128 KiB limit)
+- **Clean dark launcher & arrived state**: larger 4-color circular pin emblem (`r=42`) with big **`n1H` / `n1W` Home & Work pills** (`172×68`), and haloed arrived destination pin with bold **Done** pill
 
 ## Download
-- **Direct test build (`46903bb`, Google Maps Night Mode UI + circular 4-color pin icon):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (124,924 B, SHA-256: `ea08b3bac869beb888ba93e7e173d3bdfe0f1152d928fc2a1d19df6dca1cde63`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
-- **Upstream PR build (`46903bb`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
+- **Direct test build (`a8c761a`, enlarged Google Maps Night Mode UI):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (131,176 B, SHA-256: `11be36c7c6750885b53fd444cf7da6f570bed81e4aa8097f9b95bacd032ddd57`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`a8c761a`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
