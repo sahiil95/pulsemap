@@ -1,20 +1,18 @@
 # PulseMap
 
-A Google Maps Night Mode–inspired live street-map navigation app for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
+A full-screen **VelaNav-layout** live street-map navigation app in **Google Maps Night Mode** style for **CMF Watch 3 Pro** and **CMF Watch Pro 2**, built for the [fmc.tools](https://fmc.tools/apps) ecosystem and powered by the **Vela `n1` BLE protocol**.
 
 ## Features
 - **Circular 4-color Google Maps–style pin icon**: white circular badge with faint pastel streets, ground shadow, diagonal red/amber/green/blue teardrop pin, and white inner aperture with blue navigation arrow
-- **Google Maps Night Mode map & route**: slate-blue night canvas (`#212B38`), dark streets (`#141B24` / `#3C4A5D`), bold 512-point route (`N`/`G`/`O` nearby streets + `B`/`R`/`E` validation) in deep/bright blue (`#153E7E` / `#4C9AFF`) with larger white forward chevrons ahead of the puck, and seamless red teardrop destination pin
-- **True alpha-blended heading beam & drop shadows**: read-modify-write `AlphaSurface` blending on both the SRAM strip compositor and full-frame test renderer for the larger translucent blue heading beam (`r=62`), curved header/sheet shadows, enlarged puck (`r=23`), and floating controls
-- **Larger full-bleed curved top maneuver header** (`136 px` tall; emerald `#0E8149`, amber `#C26401` `< 100 m`, red `#D93025` off-route) with large stroke-9 SDF vector turn arrows clear of the top 30 px status bar, `46 px` Bold distance / `28 px` unit, `23 px` road name, and bold attached **Then** follow-up turn pill
-- **Larger floating controls & zoom indicator**: rotating red/white compass FAB (`r=30`), speed limit sign (`r=26`, `21 px` Bold), larger scale bracket (`h=40`), and 6 clear zoom pips (`0..=5`, active `#4C9AFF`)
-- **Larger curved dark bottom ETA sheet** (`#1E2329`, `y=330`) with `4 px` mint-green route-progress bar, grab handle, hero `46 px` mint-green ETA (`#6DD58C`) · `28 px` remaining distance, and `23 px` orientation caption
-- **Flicker-free zoom**: 8-row SRAM `STRIP` compositing via `Api::pixels`, crown coalescing, and `50 ms` frame pacing (`130,772 B` image, `300 B` below the 128 KiB limit)
-- **Clean dark launcher & fixed Home/Work shortcuts**: larger 4-color circular pin emblem (`r=42`) with big **Home & Work pills** (`172×68`) supporting both `V-Maps` (`n1H`/`n1W`) and `esp32-vela` / FMC Companion (`n1A` + `P` status), pending/error feedback (`Starting Home…`, `Open Vela on phone`, `Set in phone app`, `Could not start`, `Tap alert on phone`), and haloed arrived screen with bold **Done** pill
+- **Full-screen 466×466 live night-mode map**: no solid top or bottom walls blocking the route — slate-blue night streets (`#18202B` / `#384658`), bold 512-point route (`N`/`G`/`O` nearby streets + `B`/`R`/`E` validation) in deep/bright blue (`#153E7E` / `#4C9AFF`) with white forward chevrons, and seamless red teardrop destination pin
+- **VelaNav-scale hero turn display in Google Maps colors**: vibrant circular emerald/amber/red turn badge (`r=35`/`30`) with bold SDF arrows, giant **`74 px` RLE Bold turn distance** (`XL`) + `34 px` unit (`L`) with crisp `#0A0E14` outline halo, and compact floating **Then** follow-up pill
+- **Floating HUD & controls**: mint-green top ETA · remaining distance (`#6DD58C`), haloed street name clear of the top 30 px status bar, VelaNav-style **mint-green bottom bezel progress arc**, rotating compass FAB with 6 zoom pips + scale caption, and big **`50`/`40` speed limit sign** (`r=29`)
+- **Smooth, low-lag rendering**: once-per-frame pre-projected `ScreenCache`, **20-row SRAM `STRIP` compositing** (`Api::pixels`, 24 blits/frame instead of 59), `isqrt`-free 6-step alpha heading beam, crown coalescing, adaptive VelaNav frame pacing (`80–400 ms`), and visual-diff dirty checks (`127,092 B` image, `3,980 B` below the 128 KiB limit)
+- **Clean dark launcher & dual-protocol Home/Work shortcuts**: 4-color circular pin emblem (`r=42`), large **Home & Work pills** (`172×68`) supporting both `V-Maps` (`n1H`/`n1W`) and `esp32-vela` / FMC Companion (`n1A` + `P` status) with live feedback (`Starting Home…`, `Open Vela on phone`, `Set in phone app`, `Could not start`, `Tap alert on phone`), and haloed arrived screen with bold **Done** pill
 
 ## Download
-- **Direct test build (`d793f21`, enlarged Google Maps Night Mode UI + Home/Work fix):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (131,940 B, SHA-256: `9335f7e9b64334fef726d391e01019776e04f70aeb1d28e00d0a8ef956a8b06f`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
-- **Upstream PR build (`d793f21`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
+- **Direct test build (`989f724`, full-screen VelaNav-layout Google Maps UI + lag fixes):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (128,180 B, SHA-256: `c55620e9c5d09ac13912faf467ec47e1b14418b782c7da2b49140882a49068da`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`989f724`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
