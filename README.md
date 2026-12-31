@@ -11,8 +11,8 @@ A full-screen **VelaNav-layout** live street-map navigation app in **Google Maps
 - **Clean dark launcher & dual-protocol Home/Work shortcuts**: 4-color circular pin emblem (`r=42`), large **Home & Work pills** (`172×68`) supporting both `V-Maps` (`n1H`/`n1W`) and `esp32-vela` / FMC Companion (`n1A` + `P` status) with live feedback (`Starting Home…`, `Open Vela on phone`, `Set in phone app`, `Could not start`, `Tap alert on phone`), and haloed arrived screen with bold **Done** pill
 
 ## Download
-- **Direct test build (`9887cfa`, full-screen VelaNav-layout Google Maps UI + smooth zoom):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (128,036 B, SHA-256: `0a93cda35724477dfb781411041e2d357af11be9a7aa2526752593162d526aca`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
-- **Upstream PR build (`9887cfa`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
+- **Direct test build (`d9682bf`, SDK `50c6b486` + latest store listing & screenshots):** [Download `pulsemap.wp2app`](https://github.com/sahiil95/pulsemap/releases/download/latest-test/pulsemap.wp2app) (128,036 B, SHA-256: `6480ab0d51deaec2fa3a2e84267b7021ae59e2af3a726f68dc46ba5a5b7bcfd3`) · [Release notes & icon](https://github.com/sahiil95/pulsemap/releases/tag/latest-test)
+- **Upstream PR build (`d9682bf`):** [PR #242 Checks](https://github.com/fmctools/apps/pull/242/checks) *(awaits maintainer approval)*
 - **FMC Store:** [fmc.tools/apps](https://fmc.tools/apps) *(available after [PR #242](https://github.com/fmctools/apps/pull/242) is merged)*
 
 ## Store Submission & Source
